@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.ExecutionException;
 
 @Service
 public class UserAccountService {
@@ -16,28 +17,28 @@ public class UserAccountService {
         this.repository = repository;
     }
 
-    public List<UserAccount> findAll() {
+    public List<UserAccount> findAll() throws ExecutionException, InterruptedException {
         return repository.findAll();
     }
 
-    public Optional<UserAccount> findById(Long id) {
+    public Optional<UserAccount> findById(String id) throws ExecutionException, InterruptedException {
         return repository.findById(id);
     }
 
-    public UserAccount create(UserAccount entity) {
+    public UserAccount create(UserAccount entity) throws ExecutionException, InterruptedException {
         entity.setId(null);
         return repository.save(entity);
     }
 
-    public Optional<UserAccount> update(Long id, UserAccount entity) {
+    public Optional<UserAccount> update(String id, UserAccount entity) throws ExecutionException, InterruptedException {
         if (!repository.existsById(id)) {
             return Optional.empty();
         }
-        entity.setId(id);
+        entity.setId(null);
         return Optional.of(repository.save(entity));
     }
 
-    public boolean delete(Long id) {
+    public boolean delete(String id) throws ExecutionException, InterruptedException {
         if (!repository.existsById(id)) {
             return false;
         }
@@ -45,4 +46,3 @@ public class UserAccountService {
         return true;
     }
 }
-
