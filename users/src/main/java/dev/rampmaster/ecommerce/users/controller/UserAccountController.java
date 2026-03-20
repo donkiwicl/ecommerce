@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 @RestController
 @RequestMapping("/api/users")
@@ -26,35 +27,34 @@ public class UserAccountController {
     }
 
     @GetMapping
-    public List<UserAccount> findAll() {
-        return service.findAll();
+    public ResponseEntity<List<UserAccount>> findAll() throws ExecutionException, InterruptedException {
+        return ResponseEntity.ok(service.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserAccount> findById(@PathVariable Long id) {
+    public ResponseEntity<UserAccount> findById(@PathVariable String id) throws ExecutionException, InterruptedException {
         return service.findById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<UserAccount> create(@RequestBody UserAccount entity) {
+    public ResponseEntity<UserAccount> create(@RequestBody UserAccount entity) throws ExecutionException, InterruptedException {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(entity));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UserAccount> update(@PathVariable Long id, @RequestBody UserAccount entity) {
+    public ResponseEntity<UserAccount> update(@PathVariable String id, @RequestBody UserAccount entity) throws ExecutionException, InterruptedException {
         return service.update(id, entity)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable String id) throws ExecutionException, InterruptedException {
         if (!service.delete(id)) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.noContent().build();
     }
 }
-

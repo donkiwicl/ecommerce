@@ -2,7 +2,7 @@ package dev.rampmaster.ecommerce.users.model;
 
 public class UserAccount {
 
-    private Long id;
+    private String id;
     private String username;
     private String email;
     private String role;
@@ -11,7 +11,7 @@ public class UserAccount {
     public UserAccount() {
     }
 
-    public UserAccount(Long id, String username, String email, String role, boolean active) {
+    public UserAccount(String id, String username, String email, String role, boolean active) {
         this.id = id;
         this.username = username;
         this.email = email;
@@ -19,11 +19,11 @@ public class UserAccount {
         this.active = active;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(String id) {
         this.id = id;
     }
 
